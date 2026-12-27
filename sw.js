@@ -1,4 +1,4 @@
-const C = "abyssara-f9df196d";
+const C = "abyssara-2c91a7a7";
 const F = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-mask.png", "./muat/belida.jpg", "./muat/belida.mp4", "./muat/nusa.jpg", "./muat/nusa.mp4", "./muat/penjaga.jpg", "./muat/penjaga.mp4"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== C).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
